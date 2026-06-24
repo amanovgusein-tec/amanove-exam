@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аэропорт «Царицыно»</title>
+    <style>
+        /* Общие сбросы и шрифты */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: #1e2a3a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, #0b2b4a, #1a4a6e);
+            color: #fff;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            background: #f0c040;
+            color: #0b2b4a;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            display: block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        nav a:hover {
+            border-bottom-color: #f0c040;
+        }
+
+        /* Основной контент */
+        .main-content {
+            padding: 30px 0;
+        }
+
+        /* Блок приветствия */
+        .hero {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero-text {
+            flex: 2;
+            min-width: 280px;
+        }
+
+        .hero-text h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #0b2b4a;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #3a4a5a;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            font-size: 4rem;
+            background: #e6edf5;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        /* Карточки с расписанием */
+        .schedule {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .schedule-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .schedule-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #0b2b4a;
+            border-bottom: 2px solid #f0c040;
+            padding-bottom: 10px;
+        }
+
+        .flight-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .flight-item:last-child {
+            border-bottom: none;
+        }
+
+        .flight-time {
+            font-weight: 600;
+            color: #1a4a6e;
+        }
+
+        .flight-dest {
+            flex: 1;
+            margin-left: 15px;
+        }
+
+        .flight-status {
+            font-weight: 500;
+            color: #2a8e4a;
+        }
+
+        .flight-status.delayed {
+            color: #c0392b;
+        }
+
+        .flight-status.boarding {
+            color: #e67e22;
+        }
+
+        /* Форма поиска */
+        .search-section {
+            background: #fff;
+            border-radius: 16px;
+            padding: 25px 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .search-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #0b2b4a;
+        }
+
+        .search-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #3a4a5a;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccd7e4;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #fafcfe;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #f0c040;
+            box-shadow: 0 0 0 3px rgba(240, 192, 64, 0.2);
+        }
+
+        .btn {
+            background: #f0c040;
+            color: #0b2b4a;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: #d4a832;
+        }
+
+        /* Контакты и новости */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .info-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .info-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #0b2b4a;
+            border-bottom: 2px solid #f0c040;
+            padding-bottom: 10px;
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .info-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+
+        .info-card .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card .contact-item i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Подвал */
+        footer {
+            background: #0b2b4a;
+            color: #b0c8dd;
+            padding: 25px 0;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        footer a {
+            color: #f0c040;
+            text-decoration: none;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .schedule {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">✈</div>
+                <div class="logo-text">
+                    <h1>Аэропорт «Царицыно»</h1>
+                    <span>Международный хаб</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#schedule">Расписание</a></li>
+                    <li><a href="#search">Поиск</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                    <li><a href="#news">Новости</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- Приветственный блок -->
+        <section class="hero">
+            <div class="hero-text">
+                <h2>Добро пожаловать в аэропорт «Царицыно»</h2>
+                <p>Современный воздушный порт, соединяющий десятки городов. Мы заботимся о вашем комфорте и безопасности.</p>
+            </div>
+            <div class="hero-image">
+                
+            </div>
+        </section>
+
+        <!-- Расписание рейсов -->
+        <section id="schedule" class="schedule">
+            <div class="schedule-card">
+                <h3> Прилёты</h3>
+                <div class="flight-item">
+                    <span class="flight-time">12:30</span>
+                    <span class="flight-dest">Москва (SVO)</span>
+                    <span class="flight-status">Прибыл</span>
+                </div>
+                <div class="flight-item">
+                    <span class="flight-time">14:15</span>
+                    <span class="flight-dest">Санкт-Петербург</span>
+                    <span class="flight-status boarding">Идёт посадка</span>
+                </div>
+                <div class="flight-item">
+                    <span class="flight-time">16:45</span>
+                    <span class="flight-dest">Екатеринбург</span>
+                    <span class="flight-status delayed">Задержан</span>
+                </div>
+                <div class="flight-item">
+                    <span class="flight-time">19:00</span>
+                    <span class="flight-dest">Сочи</span>
+                    <span class="flight-status">Ожидается</span>
+                </div>
+            </div>
+            <div class="schedule-card">
+                <h3> Вылеты</h3>
+                <div class="flight-item">
+                    <span class="flight-time">13:00</span>
+                    <span class="flight-dest">Казань</span>
+                    <span class="flight-status">Регистрация</span>
+                </div>
+                <div class="flight-item">
+                    <span class="flight-time">15:20</span>
+                    <span class="flight-dest">Новосибирск</span>
+                    <span class="flight-status boarding">Посадка</span>
+                </div>
+                <div class="flight-item">
+                    <span class="flight-time">18:10</span>
+                    <span class="flight-dest">Владивосток</span>
+                    <span class="flight-status">Ожидается</span>
+                </div>
+                <div class="flight-item">
+                    <span class="flight-time">21:30</span>
+                    <span class="flight-dest">Калининград</span>
+                    <span class="flight-status">Задержан</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Поиск билетов -->
+        <section id="search" class="search-section">
+            <h3> Поиск авиабилетов</h3>
+            <form class="search-form">
+                <div class="form-group">
+                    <label for="from">Откуда</label>
+                    <input type="text" id="from" placeholder="Город вылета" value="Царицыно">
+                </div>
+                <div class="form-group">
+                    <label for="to">Куда</label>
+                    <input type="text" id="to" placeholder="Город назначения">
+                </div>
+                <div class="form-group">
+                    <label for="date">Дата</label>
+                    <input type="date" id="date">
+                </div>
+                <div class="form-group">
+                    <label for="passengers">Пассажиры</label>
+                    <select id="passengers">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5+</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Найти рейсы</button>
+            </form>
+        </section>
+
+        <!-- Контакты и новости -->
+        <div class="info-grid">
+            <section id="contacts" class="info-card">
+                <h3> Контакты</h3>
+                <ul>
+                    <li class="contact-item"><span></span> г. Москва, ул. Авиационная, 1</li>
+                    <li class="contact-item"><span></span> +7 (495) 123-45-67</li>
+                    <li class="contact-item"><span></span> info@airport-tsaritsyno.ru</li>
+                    <li class="contact-item"><span></span> Круглосуточно</li>
+                </ul>
+            </section>
+            <section id="news" class="info-card">
+                <h3> Новости</h3>
+                <ul>
+                    <li> Открыт новый терминал для международных рейсов</li>
+                    <li> Запущено мобильное приложение для пассажиров</li>
+                    <li> Усилены меры безопасности перед летним сезоном</li>
+                    <li> Аэропорт признан лучшим региональным хабом 2026</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p> 2026 ГБПОУ Колледж «Царицыно» · Экзаменационная работа по ПМ.04 · Билет №22</p>
+            <p style="margin-top: 8px; font-size: 0.9rem;">
+                <a href="#">Политика конфиденциальности</a> · 
+                <a href="#">Правила пользования</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
